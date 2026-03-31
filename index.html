@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Labo-lecture - fonctions en algorithmique et en Python</title>
+<link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/print.css" media="print" rel="stylesheet"/>
+<link href="assets/unified_style.css" rel="stylesheet"/>
+<script defer="" src="assets/script.js"></script>
+<script defer="" src="assets/unified_script.js"></script>
+</head>
+<body id="top">
+<a aria-label="Retour en haut" class="back-to-top" href="#top">↑</a>
+<main class="document">
+<header class="document-header">
+<section aria-label="En-tête du cours" class="course-banner">
+<div class="banner-left">
+<div class="banner-photo-wrap">
+<img alt="Anis Ghaieb" class="banner-photo" src="img/anis.png"/>
+</div>
+<div class="banner-left-info">
+<p class="banner-name">Anis Ghaieb</p>
+<p class="banner-email">baniss2002@gmail.com</p>
+</div>
+</div>
+<div class="banner-center">
+<p class="banner-course">
+<span class="banner-course-line">PROGRAMMATION I</span>
+<span class="banner-course-line">INTRODUCTION AUX ALGORITHMES</span>
+</p>
+</div>
+<div class="banner-right">
+<img alt="Collège Universel" class="banner-logo" src="img/college.png"/>
+<p class="banner-college">
+<span class="banner-college-main">Collège Universel</span>
+<span class="banner-college-sub">Campus Montréal</span>
+</p>
+</div>
+</section>
+<section aria-label="Équipe" class="team-panel">
+<div class="team-panel-head"><h2 class="team-panel-title">Equipe</h2></div>
+<div class="team-grid">
+<label class="team-field" for="teamMember1"><span class="team-label">Nom1 :</span><input autocomplete="off" class="team-member-input" id="teamMember1" placeholder="Nom de l’étudiant 1" type="text"/></label>
+<label class="team-field" for="teamMember2"><span class="team-label">Nom2 :</span><input autocomplete="off" class="team-member-input" id="teamMember2" placeholder="Nom de l’étudiant 2" type="text"/></label>
+<label class="team-field" for="teamMember3"><span class="team-label">Nom3 :</span><input autocomplete="off" class="team-member-input" id="teamMember3" placeholder="Nom de l’étudiant 3" type="text"/></label>
+<label class="team-field" for="teamMember4"><span class="team-label">Nom4 :</span><input autocomplete="off" class="team-member-input" id="teamMember4" placeholder="Nom de l’étudiant 4" type="text"/></label>
+</div>
+</section>
+<div aria-hidden="true" class="team-print-card" id="teamPrint"></div>
+<div class="document-hero">
+<figure class="content-figure hero-figure">
+<img alt="Illustration du chapitre" class="content-image hero-image" src="img/chap.png"/>
+</figure>
+<p class="document-kicker">programmation — consolidation guidée</p>
+<h1 class="document-title">Labo-lecture : fonctions en algorithmique et en Python</h1>
+<p class="document-intro">Dans ce labo-lecture, vous allez reprendre la notion de fonction à travers six tâches progressives. Certaines tâches demandent de compléter du code, d’autres de corriger une erreur logique, de modifier une fonction existante ou d’écrire vous-même une fonction à partir d’une consigne. Chaque tâche contient aussi une question de compréhension courte et deux questions à choix multiple pour vérifier que le fonctionnement de la fonction et de son appel est réellement compris.</p>
+</div>
+<section aria-label="Vue d’ensemble du labo" class="document-overview">
+<div class="overview-panel">
+<h2 class="overview-title">table des matières</h2>
+<nav aria-label="Table des matières du labo" class="toc-nav">
+<ul class="toc-list">
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-1">Partie 1 — Tâche 1 : compter les voyelles</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-2">Partie 2 — Tâche 2 : vérifier une liste</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-3">Partie 3 — Tâche 3 : classer un mot</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-4">Partie 4 — Tâche 4 : compter les occurrences</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-5">Partie 5 — Tâche 5 : compter les nombres pairs</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-6">Partie 6 — Tâche 6 : mini problème complet</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-7">Partie 7 — Bilan final</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#export">Exportation en PDF</a></li>
+</ul>
+</nav>
+</div>
+<div class="overview-panel">
+<h2 class="overview-title">objectifs du labo</h2>
+<ul class="goal-list">
+<li>Réutiliser la notion de fonction en algorithmique et en Python dans des situations simples, progressives et variées.</li>
+<li>Compléter, corriger ou modifier une fonction en respectant une consigne précise.</li>
+<li>Utiliser des boucles, des conditions, des chaînes de caractères et des listes à l’intérieur d’une fonction.</li>
+<li>Vérifier la compréhension du fonctionnement de la fonction et de son appel par une réponse courte et deux questions à choix multiple dans chaque tâche.</li>
+<li>Tester systématiquement un programme avec plusieurs cas avant de faire la capture et l’export final.</li>
+</ul>
+</div>
+</section>
+</header>
+
+
+<section class="part" id="partie-1">
+  <div class="part-header"><h2 class="part-title">Partie 1 — Tâche 1 : compléter une fonction qui compte les voyelles</h2></div>
+  <div class="part-body">
+    <section class="section-block line-section">
+      <h3 class="section-title" id="t1-coeur">Compléter une fonction simple sur une chaîne</h3>
+      <div class="section-body">
+        <p>Dans cette tâche, vous devez compléter une fonction qui parcourt un mot caractère par caractère afin de compter les voyelles. Le cœur du raisonnement est simple : on initialise un compteur, on parcourt le mot, puis on augmente le compteur seulement quand le caractère observé est une voyelle.</p>
+        <div class="callout spaced-block syntax-card algo-card">
+  <h4>Algorithme à compléter</h4>
+  <pre>Fonction compterVoyelles(mot : chaîne) : entier
+    cpt ← 0
+    Pour chaque caractere dans mot faire
+        Si __________________________ alors
+            cpt ← ____________________
+        FinSi
+    FinPour
+    Retourner ____________________
+FinFonction
+
+Début
+    Ecrire(compterVoyelles("ordinateur"))
+Fin</pre>
+</div>
+        <section class="snippet-embed">
+  <section class="code-window theme-python">
+    <div class="window-header">
+      <div class="window-controls"><span></span><span></span><span></span></div>
+      <div class="window-title">tache1_compter_voyelles.py</div>
+      <button class="copy-btn" data-copy-mode="plain" data-copy-target="py-task-1" type="button">Copier</button>
+    </div>
+    <div class="code-body">
+      <div class="terminal-intro">Fichier Python — code à compléter dans VS Code</div>
+      <div class="code-content" id="py-task-1">
+        <div class="line" data-copy="def compter_voyelles(mot):"><span class="line-no">1</span><span class="line-text">def compter_voyelles(mot):</span></div><div class="line" data-copy="    cpt = 0"><span class="line-no">2</span><span class="line-text">    cpt = 0</span></div><div class="line" data-copy="    for caractere in mot:"><span class="line-no">3</span><span class="line-text">    for caractere in mot:</span></div><div class="line" data-copy="        if __________________________:"><span class="line-no">4</span><span class="line-text">        if __________________________:</span></div><div class="line" data-copy="            cpt = ____________________"><span class="line-no">5</span><span class="line-text">            cpt = ____________________</span></div><div class="line" data-copy="    return ____________________"><span class="line-no">6</span><span class="line-text">    return ____________________</span></div><div class="line" data-copy=""><span class="line-no">7</span><span class="line-text"></span></div><div class="line" data-copy="print(compter_voyelles(&quot;ordinateur&quot;))"><span class="line-no">8</span><span class="line-text">print(compter_voyelles("ordinateur"))</span></div>
+      </div>
+    </div>
+  </section>
+</section>
+        <div class="callout spaced-block">
+  <strong>Travail demandé</strong>
+  <ul class="list"><li>Complétez la condition qui permet de reconnaître une voyelle.</li><li>Complétez l’instruction qui augmente correctement le compteur.</li><li>Complétez l’instruction de retour.</li><li>Testez la fonction avec plusieurs mots avant de faire la capture.</li></ul>
+</div>
+        <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Test suggéré</th><th>Ce qu’il faut vérifier</th></tr>
+    </thead>
+    <tbody><tr><td><code>ordinateur</code></td><td>Le programme doit retourner 5.</td></tr><tr><td><code>chat</code></td><td>Le programme doit retourner 1.</td></tr><tr><td><code>ecole</code></td><td>Le programme doit retourner 3.</td></tr><tr><td><code>python</code></td><td>Le programme doit retourner 1 si vous considérez y comme une voyelle.</td></tr></tbody>
+  </table>
+</div>
+        <div class="resultblock">
+  <div aria-label="Affichage sur écran" class="pcframe screen-m">
+    <img alt="Écran PC" src="img/pc.png"/>
+    <div class="pcinner">
+      <pre class="shell resultpre">Exemple de vérification possible
+ordinateur -&gt; 5
+chat -&gt; 1
+python -&gt; 1</pre>
+    </div>
+  </div>
+</div>
+        <div class="callout spaced-block short-answer-card">
+  <strong>Question réponse courte</strong>
+  <p>Pourquoi le compteur ne doit-il augmenter que lorsque le caractère courant est une voyelle ?</p>
+  <div class="answer-area">
+    <textarea class="team-input answerbox-large" id="short-answer-1" placeholder="Écrivez ici une réponse courte, claire et précise."></textarea>
+  </div>
+</div>
+        <section class="callout spaced-block mini-quiz">
+  <strong>Questions à choix multiple</strong>
+  <p class="mini-quiz-note">Cochez une réponse. Un retour immédiat apparaîtra sous la question.</p>
+  
+<article class="mini-quiz-item">
+  <h4 class="mini-quiz-question">Dans cette fonction, quel est le rôle principal de la variable cpt ?</h4>
+  <div class="mini-quiz-options">
+    
+<label class="mini-quiz-option" for="task1-q1-opt1">
+  <input id="task1-q1-opt1" name="task1-q1" type="radio" data-correct="false" data-explanation="Ici, cpt ne garde pas un caractère. Reprends la fonction et observe ce qui change à chaque voyelle."/>
+  <span class="mini-quiz-option-text">Mémoriser le dernier caractère lu dans le mot.</span>
+</label>
+<label class="mini-quiz-option" for="task1-q1-opt2">
+  <input id="task1-q1-opt2" name="task1-q1" type="radio" data-correct="true" data-explanation="La variable cpt sert bien à accumuler le nombre de voyelles rencontrées."/>
+  <span class="mini-quiz-option-text">Compter le nombre de voyelles trouvées pendant le parcours du mot.</span>
+</label>
+<label class="mini-quiz-option" for="task1-q1-opt3">
+  <input id="task1-q1-opt3" name="task1-q1" type="radio" data-correct="false" data-explanation="La fonction ne modifie pas le mot. Elle compte simplement certains caractères."/>
+  <span class="mini-quiz-option-text">Remplacer les voyelles par des chiffres dans le mot.</span>
+</label>
+  </div>
+  <div class="mini-quiz-feedback" hidden aria-live="polite"></div>
+</article>
+<article class="mini-quiz-item">
+  <h4 class="mini-quiz-question">Que doit tester la condition placée dans le if ?</h4>
+  <div class="mini-quiz-options">
+    
+<label class="mini-quiz-option" for="task1-q2-opt1">
+  <input id="task1-q2-opt1" name="task1-q2" type="radio" data-correct="false" data-explanation="Le test doit se faire sur le caractère courant, pas sur tout le mot d’un seul coup. Continue à chercher."/>
+  <span class="mini-quiz-option-text">Si le mot contient au moins une voyelle.</span>
+</label>
+<label class="mini-quiz-option" for="task1-q2-opt2">
+  <input id="task1-q2-opt2" name="task1-q2" type="radio" data-correct="true" data-explanation="C’est bien le caractère en cours de lecture qu’il faut comparer aux voyelles."/>
+  <span class="mini-quiz-option-text">Si le caractère courant appartient à l’ensemble des voyelles.</span>
+</label>
+<label class="mini-quiz-option" for="task1-q2-opt3">
+  <input id="task1-q2-opt3" name="task1-q2" type="radio" data-correct="false" data-explanation="La longueur du mot ne permet pas de savoir si le caractère courant est une voyelle."/>
+  <span class="mini-quiz-option-text">Si la longueur du mot est supérieure à 1.</span>
+</label>
+  </div>
+  <div class="mini-quiz-feedback" hidden aria-live="polite"></div>
+</article>
+</section>
+        <div class="proof callout spaced-block" data-proof-id="t1-proof">
+  <div class="proof-head">
+    <div><strong>Capture obligatoire :</strong> montrez le code travaillé dans VS Code ainsi qu’une exécution visible avec les tests demandés.</div>
+  </div>
+  <div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+    <div class="proofEmpty"><button class="btnCapture proofInsertLink" type="button">Insérer</button> ici la capture demandée.<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div></div>
+    <img alt="Capture de l’étudiant" class="proofImg"/>
+    <input accept="image/*" class="proofFile" hidden="" type="file"/>
+    <div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="part" id="partie-2">
+  <div class="part-header"><h2 class="part-title">Partie 2 — Tâche 2 : corriger une fonction qui vérifie si une liste est valide</h2></div>
+  <div class="part-body">
+    <section class="section-block line-section">
+      <h3 class="section-title" id="t2-coeur">Identifier puis corriger une erreur logique</h3>
+      <div class="section-body">
+        <p>Dans cette tâche, la fonction doit vérifier si une liste contient au moins une valeur négative. Si un nombre négatif est trouvé, le résultat attendu est « liste non valide ». Si aucun nombre négatif n’est trouvé après tout le parcours, le résultat attendu est « liste valide ».</p>
+        <div class="callout spaced-block syntax-card algo-card">
+  <h4>Algorithme à corriger</h4>
+  <pre>Fonction verifierListe(tab : tableau d’entiers) : chaîne
+    Pour chaque valeur dans tab faire
+        Si valeur &gt; 0 alors
+            Retourner "liste non valide"
+        FinSi
+    FinPour
+    Retourner "liste non valide"
+FinFonction
+
+Début
+    Ecrire(verifierListe([4, 7, 2, 9]))
+    Ecrire(verifierListe([4, -1, 8, 3]))
+Fin</pre>
+</div>
+        <section class="snippet-embed">
+  <section class="code-window theme-python">
+    <div class="window-header">
+      <div class="window-controls"><span></span><span></span><span></span></div>
+      <div class="window-title">tache2_verifier_liste.py</div>
+      <button class="copy-btn" data-copy-mode="plain" data-copy-target="py-task-2" type="button">Copier</button>
+    </div>
+    <div class="code-body">
+      <div class="terminal-intro">Fichier Python — code à corriger dans VS Code</div>
+      <div class="code-content" id="py-task-2">
+        <div class="line" data-copy="def verifier_liste(tab):"><span class="line-no">1</span><span class="line-text">def verifier_liste(tab):</span></div><div class="line" data-copy="    for valeur in tab:"><span class="line-no">2</span><span class="line-text">    for valeur in tab:</span></div><div class="line" data-copy="        if valeur &gt; 0:"><span class="line-no">3</span><span class="line-text">        if valeur &gt; 0:</span></div><div class="line" data-copy="            return &quot;liste non valide&quot;"><span class="line-no">4</span><span class="line-text">            return "liste non valide"</span></div><div class="line" data-copy="    return &quot;liste non valide&quot;"><span class="line-no">5</span><span class="line-text">    return "liste non valide"</span></div><div class="line" data-copy=""><span class="line-no">6</span><span class="line-text"></span></div><div class="line" data-copy="print(verifier_liste([4, 7, 2, 9]))"><span class="line-no">7</span><span class="line-text">print(verifier_liste([4, 7, 2, 9]))</span></div><div class="line" data-copy="print(verifier_liste([4, -1, 8, 3]))"><span class="line-no">8</span><span class="line-text">print(verifier_liste([4, -1, 8, 3]))</span></div>
+      </div>
+    </div>
+  </section>
+</section>
+        <div class="callout spaced-block">
+  <strong>Travail demandé</strong>
+  <ul class="list"><li>Corrigez la condition pour détecter le bon cas.</li><li>Corrigez le message retourné quand un nombre négatif est trouvé.</li><li>Corrigez le retour final si aucun nombre négatif n’est présent.</li><li>Testez la fonction avec plusieurs listes différentes.</li></ul>
+</div>
+        <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Test suggéré</th><th>Ce qu’il faut vérifier</th></tr>
+    </thead>
+    <tbody><tr><td><code>[4, 7, 2, 9]</code></td><td>La fonction doit retourner « liste valide ».</td></tr><tr><td><code>[4, -1, 8, 3]</code></td><td>La fonction doit retourner « liste non valide ».</td></tr><tr><td><code>[0, 5, 6]</code></td><td>La fonction doit retourner « liste valide ».</td></tr><tr><td><code>[-2, 1, 3]</code></td><td>La fonction doit retourner « liste non valide ».</td></tr></tbody>
+  </table>
+</div>
+        <div class="resultblock">
+  <div aria-label="Affichage sur écran" class="pcframe screen-m">
+    <img alt="Écran PC" src="img/pc.png"/>
+    <div class="pcinner">
+      <pre class="shell resultpre">Exemple de vérification possible
+[4, 7, 2, 9] -&gt; liste valide
+[4, -1, 8, 3] -&gt; liste non valide</pre>
+    </div>
+  </div>
+</div>
+        <div class="callout spaced-block short-answer-card">
+  <strong>Question réponse courte</strong>
+  <p>Pourquoi la fonction peut-elle retourner immédiatement « liste non valide » dès qu’elle rencontre une valeur négative ?</p>
+  <div class="answer-area">
+    <textarea class="team-input answerbox-large" id="short-answer-2" placeholder="Écrivez ici une réponse courte, claire et précise."></textarea>
+  </div>
+</div>
+        <section class="callout spaced-block mini-quiz">
+  <strong>Questions à choix multiple</strong>
+  <p class="mini-quiz-note">Cochez une réponse. Un retour immédiat apparaîtra sous la question.</p>
+  
+<article class="mini-quiz-item">
+  <h4 class="mini-quiz-question">Quelle condition faut-il écrire pour détecter une valeur qui rend la liste non valide ?</h4>
+  <div class="mini-quiz-options">
+    
+<label class="mini-quiz-option" for="task2-q1-opt1">
+  <input id="task2-q1-opt1" name="task2-q1" type="radio" data-correct="true" data-explanation="Une valeur négative est bien reconnue avec la condition valeur &lt; 0."/>
+  <span class="mini-quiz-option-text">valeur &lt; 0</span>
+</label>
+<label class="mini-quiz-option" for="task2-q1-opt2">
+  <input id="task2-q1-opt2" name="task2-q1" type="radio" data-correct="false" data-explanation="Cette condition détecte les nombres positifs, pas les nombres négatifs. Continue à chercher."/>
+  <span class="mini-quiz-option-text">valeur &gt; 0</span>
+</label>
+<label class="mini-quiz-option" for="task2-q1-opt3">
+  <input id="task2-q1-opt3" name="task2-q1" type="radio" data-correct="false" data-explanation="Le zéro n’est pas négatif. Ce test ne répond donc pas à la consigne."/>
+  <span class="mini-quiz-option-text">valeur == 0</span>
+</label>
+  </div>
+  <div class="mini-quiz-feedback" hidden aria-live="polite"></div>
+</article>
+<article class="mini-quiz-item">
+  <h4 class="mini-quiz-question">Pourquoi le dernier return doit-il être « liste valide » ?</h4>
+  <div class="mini-quiz-options">
+    
+<label class="mini-quiz-option" for="task2-q2-opt1">
+  <input id="task2-q2-opt1" name="task2-q2" type="radio" data-correct="true" data-explanation="Si aucun cas non valide n’a été trouvé pendant la boucle, la liste est valide."/>
+  <span class="mini-quiz-option-text">Parce que la boucle a déjà parcouru tous les éléments sans trouver de nombre négatif.</span>
+</label>
+<label class="mini-quiz-option" for="task2-q2-opt2">
+  <input id="task2-q2-opt2" name="task2-q2" type="radio" data-correct="false" data-explanation="Une liste peut être valide sans forcément contenir un nombre positif. Continue à chercher."/>
+  <span class="mini-quiz-option-text">Parce que la liste contient forcément au moins un nombre positif.</span>
+</label>
+<label class="mini-quiz-option" for="task2-q2-opt3">
+  <input id="task2-q2-opt3" name="task2-q2" type="radio" data-correct="false" data-explanation="Le dernier retour dépend de la logique du problème, pas d’une règle générale sur les fonctions."/>
+  <span class="mini-quiz-option-text">Parce qu’une fonction doit toujours terminer par le mot valide.</span>
+</label>
+  </div>
+  <div class="mini-quiz-feedback" hidden aria-live="polite"></div>
+</article>
+</section>
+        <div class="proof callout spaced-block" data-proof-id="t2-proof">
+  <div class="proof-head">
+    <div><strong>Capture obligatoire :</strong> montrez le code travaillé dans VS Code ainsi qu’une exécution visible avec les tests demandés.</div>
+  </div>
+  <div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+    <div class="proofEmpty"><button class="btnCapture proofInsertLink" type="button">Insérer</button> ici la capture demandée.<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div></div>
+    <img alt="Capture de l’étudiant" class="proofImg"/>
+    <input accept="image/*" class="proofFile" hidden="" type="file"/>
+    <div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="part" id="partie-3">
+  <div class="part-header"><h2 class="part-title">Partie 3 — Tâche 3 : modifier une fonction qui classe un mot selon sa longueur</h2></div>
+  <div class="part-body">
+    <section class="section-block line-section">
+      <h3 class="section-title" id="t3-coeur">Ajouter un troisième cas dans une fonction existante</h3>
+      <div class="section-body">
+        <p>Ici, vous partez d’une fonction déjà écrite. Vous devez la modifier pour distinguer trois catégories de mots : mot court, mot moyen et mot long. Le point important est de faire dépendre le résultat de la longueur du mot en utilisant correctement if, elif et else.</p>
+        <div class="callout spaced-block syntax-card algo-card">
+  <h4>Algorithme à modifier</h4>
+  <pre>Fonction classerMot(mot : chaîne) : chaîne
+    Si longueur(mot) &lt; 5 alors
+        Retourner "mot court"
+    Sinon
+        Retourner "mot long"
+    FinSi
+FinFonction
+
+Début
+    Ecrire(classerMot("chat"))
+    Ecrire(classerMot("voiture"))
+    Ecrire(classerMot("programmation"))
+Fin</pre>
+</div>
+        <section class="snippet-embed">
+  <section class="code-window theme-python">
+    <div class="window-header">
+      <div class="window-controls"><span></span><span></span><span></span></div>
+      <div class="window-title">tache3_classer_mot.py</div>
+      <button class="copy-btn" data-copy-mode="plain" data-copy-target="py-task-3" type="button">Copier</button>
+    </div>
+    <div class="code-body">
+      <div class="terminal-intro">Fichier Python — code à modifier dans VS Code</div>
+      <div class="code-content" id="py-task-3">
+        <div class="line" data-copy="def classer_mot(mot):"><span class="line-no">1</span><span class="line-text">def classer_mot(mot):</span></div><div class="line" data-copy="    if len(mot) &lt; 5:"><span class="line-no">2</span><span class="line-text">    if len(mot) &lt; 5:</span></div><div class="line" data-copy="        return &quot;mot court&quot;"><span class="line-no">3</span><span class="line-text">        return "mot court"</span></div><div class="line" data-copy="    else:"><span class="line-no">4</span><span class="line-text">    else:</span></div><div class="line" data-copy="        return &quot;mot long&quot;"><span class="line-no">5</span><span class="line-text">        return "mot long"</span></div><div class="line" data-copy=""><span class="line-no">6</span><span class="line-text"></span></div><div class="line" data-copy="print(classer_mot(&quot;chat&quot;))"><span class="line-no">7</span><span class="line-text">print(classer_mot("chat"))</span></div><div class="line" data-copy="print(classer_mot(&quot;voiture&quot;))"><span class="line-no">8</span><span class="line-text">print(classer_mot("voiture"))</span></div><div class="line" data-copy="print(classer_mot(&quot;programmation&quot;))"><span class="line-no">9</span><span class="line-text">print(classer_mot("programmation"))</span></div>
+      </div>
+    </div>
+  </section>
+</section>
+        <div class="callout spaced-block">
+  <strong>Travail demandé</strong>
+  <ul class="list"><li>Ajoutez un troisième cas pour les mots de longueur moyenne.</li><li>Utilisez correctement if, elif et else.</li><li>Vérifiez que votre logique couvre bien tous les cas possibles.</li><li>Testez la fonction avec plusieurs mots de longueurs différentes.</li></ul>
+</div>
+        <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Test suggéré</th><th>Ce qu’il faut vérifier</th></tr>
+    </thead>
+    <tbody><tr><td><code>chat</code></td><td>Le programme doit retourner « mot court ».</td></tr><tr><td><code>voiture</code></td><td>Le programme doit retourner « mot moyen ».</td></tr><tr><td><code>ordinateur</code></td><td>Le programme doit retourner « mot long ».</td></tr><tr><td><code>soleil</code></td><td>Le programme doit retourner « mot moyen ».</td></tr></tbody>
+  </table>
+</div>
+        <div class="resultblock">
+  <div aria-label="Affichage sur écran" class="pcframe screen-m">
+    <img alt="Écran PC" src="img/pc.png"/>
+    <div class="pcinner">
+      <pre class="shell resultpre">Exemple de vérification possible
+chat -&gt; mot court
+voiture -&gt; mot moyen
+programmation -&gt; mot long</pre>
+    </div>
+  </div>
+</div>
+        <div class="callout spaced-block short-answer-card">
+  <strong>Question réponse courte</strong>
+  <p>Pourquoi faut-il ajouter un troisième cas au lieu de laisser seulement un if et un else dans cette tâche ?</p>
+  <div class="answer-area">
+    <textarea class="team-input answerbox-large" id="short-answer-3" placeholder="Écrivez ici une réponse courte, claire et précise."></textarea>
+  </div>
+</div>
+        <section class="callout spaced-block mini-quiz">
+  <strong>Questions à choix multiple</strong>
+  <p class="mini-quiz-note">Cochez une réponse. Un retour immédiat apparaîtra sous la question.</p>
+  
+<article class="mini-quiz-item">
+  <h4 class="mini-quiz-question">Quel résultat faut-il obtenir pour le mot « voiture » ?</h4>
+  <div class="mini-quiz-options">
+    
+<label class="mini-quiz-option" for="task3-q1-opt1">
+  <input id="task3-q1-opt1" name="task3-q1" type="radio" data-correct="false" data-explanation="« voiture » contient plus de 4 caractères. Reprends la règle de classement."/>
+  <span class="mini-quiz-option-text">mot court</span>
+</label>
+<label class="mini-quiz-option" for="task3-q1-opt2">
+  <input id="task3-q1-opt2" name="task3-q1" type="radio" data-correct="true" data-explanation="« voiture » contient 7 caractères, donc il appartient à la catégorie moyenne."/>
+  <span class="mini-quiz-option-text">mot moyen</span>
+</label>
+<label class="mini-quiz-option" for="task3-q1-opt3">
+  <input id="task3-q1-opt3" name="task3-q1" type="radio" data-correct="false" data-explanation="Le mot n’atteint pas le seuil prévu pour la catégorie longue."/>
+  <span class="mini-quiz-option-text">mot long</span>
+</label>
+  </div>
+  <div class="mini-quiz-feedback" hidden aria-live="polite"></div>
+</article>
+<article class="mini-quiz-item">
+  <h4 class="mini-quiz-question">Pourquoi elif est-il utile ici ?</h4>
+  <div class="mini-quiz-options">
+    
+<label class="mini-quiz-option" for="task3-q2-opt1">
+  <input id="task3-q2-opt1" name="task3-q2" type="radio" data-correct="true" data-explanation="elif sert à enchaîner un autre test logique sans écrire un nouveau bloc séparé."/>
+  <span class="mini-quiz-option-text">Parce qu’il permet de tester un deuxième cas seulement si le premier n’est pas vrai.</span>
+</label>
+<label class="mini-quiz-option" for="task3-q2-opt2">
+  <input id="task3-q2-opt2" name="task3-q2" type="radio" data-correct="false" data-explanation="elif n’a aucun lien avec le remplacement des boucles."/>
+  <span class="mini-quiz-option-text">Parce qu’il remplace obligatoirement toutes les boucles.</span>
+</label>
+<label class="mini-quiz-option" for="task3-q2-opt3">
+  <input id="task3-q2-opt3" name="task3-q2" type="radio" data-correct="false" data-explanation="elif ne modifie pas le type des données."/>
+  <span class="mini-quiz-option-text">Parce qu’il transforme automatiquement une chaîne en nombre.</span>
+</label>
+  </div>
+  <div class="mini-quiz-feedback" hidden aria-live="polite"></div>
+</article>
+</section>
+        <div class="proof callout spaced-block" data-proof-id="t3-proof">
+  <div class="proof-head">
+    <div><strong>Capture obligatoire :</strong> montrez le code travaillé dans VS Code ainsi qu’une exécution visible avec les tests demandés.</div>
+  </div>
+  <div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+    <div class="proofEmpty"><button class="btnCapture proofInsertLink" type="button">Insérer</button> ici la capture demandée.<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div></div>
+    <img alt="Capture de l’étudiant" class="proofImg"/>
+    <input accept="image/*" class="proofFile" hidden="" type="file"/>
+    <div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="part" id="partie-4">
+  <div class="part-header"><h2 class="part-title">Partie 4 — Tâche 4 : compléter une fonction qui compte les occurrences d’une lettre</h2></div>
+  <div class="part-body">
+    <section class="section-block line-section">
+      <h3 class="section-title" id="t4-coeur">Travailler avec deux paramètres dans une même fonction</h3>
+      <div class="section-body">
+        <p>Dans cette tâche, la fonction reçoit deux paramètres : un texte et une lettre. La fonction doit parcourir le texte et compter combien de fois la lettre demandée apparaît. Le point central est de bien comprendre que la comparaison se fait entre le caractère lu et la lettre passée en argument.</p>
+        <div class="callout spaced-block syntax-card algo-card">
+  <h4>Algorithme à compléter</h4>
+  <pre>Fonction compterOccurrences(texte : chaîne, lettre : caractère) : entier
+    cpt ← 0
+    Pour chaque car dans texte faire
+        Si __________________________ alors
+            cpt ← ____________________
+        FinSi
+    FinPour
+    Retourner ____________________
+FinFonction
+
+Début
+    Ecrire(compterOccurrences("banane", "a"))
+Fin</pre>
+</div>
+        <section class="snippet-embed">
+  <section class="code-window theme-python">
+    <div class="window-header">
+      <div class="window-controls"><span></span><span></span><span></span></div>
+      <div class="window-title">tache4_compter_occurrences.py</div>
+      <button class="copy-btn" data-copy-mode="plain" data-copy-target="py-task-4" type="button">Copier</button>
+    </div>
+    <div class="code-body">
+      <div class="terminal-intro">Fichier Python — code à compléter dans VS Code</div>
+      <div class="code-content" id="py-task-4">
+        <div class="line" data-copy="def compter_occurrences(texte, lettre):"><span class="line-no">1</span><span class="line-text">def compter_occurrences(texte, lettre):</span></div><div class="line" data-copy="    cpt = 0"><span class="line-no">2</span><span class="line-text">    cpt = 0</span></div><div class="line" data-copy="    for car in texte:"><span class="line-no">3</span><span class="line-text">    for car in texte:</span></div><div class="line" data-copy="        if __________________________:"><span class="line-no">4</span><span class="line-text">        if __________________________:</span></div><div class="line" data-copy="            cpt = ____________________"><span class="line-no">5</span><span class="line-text">            cpt = ____________________</span></div><div class="line" data-copy="    return ____________________"><span class="line-no">6</span><span class="line-text">    return ____________________</span></div><div class="line" data-copy=""><span class="line-no">7</span><span class="line-text"></span></div><div class="line" data-copy="print(compter_occurrences(&quot;banane&quot;, &quot;a&quot;))"><span class="line-no">8</span><span class="line-text">print(compter_occurrences("banane", "a"))</span></div>
+      </div>
+    </div>
+  </section>
+</section>
+        <div class="callout spaced-block">
+  <strong>Travail demandé</strong>
+  <ul class="list"><li>Complétez la condition de comparaison.</li><li>Complétez la ligne qui augmente le compteur.</li><li>Complétez l’instruction de retour.</li><li>Testez la fonction avec plusieurs textes et plusieurs lettres.</li></ul>
+</div>
+        <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Test suggéré</th><th>Ce qu’il faut vérifier</th></tr>
+    </thead>
+    <tbody><tr><td><code>("banane", "a")</code></td><td>Le programme doit retourner 3.</td></tr><tr><td><code>("programmation", "m")</code></td><td>Le programme doit retourner 2.</td></tr><tr><td><code>("ordinateur", "o")</code></td><td>Le programme doit retourner 1.</td></tr><tr><td><code>("python", "z")</code></td><td>Le programme doit retourner 0.</td></tr></tbody>
+  </table>
+</div>
+        <div class="resultblock">
+  <div aria-label="Affichage sur écran" class="pcframe screen-m">
+    <img alt="Écran PC" src="img/pc.png"/>
+    <div class="pcinner">
+      <pre class="shell resultpre">Exemple de vérification possible
+("banane", "a") -&gt; 3
+("programmation", "m") -&gt; 2
+("python", "z") -&gt; 0</pre>
+    </div>
+  </div>
+</div>
+        <div class="callout spaced-block short-answer-card">
+  <strong>Question réponse courte</strong>
+  <p>Pourquoi cette fonction a-t-elle besoin de deux paramètres et non d’un seul ?</p>
+  <div class="answer-area">
+    <textarea class="team-input answerbox-large" id="short-answer-4" placeholder="Écrivez ici une réponse courte, claire et précise."></textarea>
+  </div>
+</div>
+        <section class="callout spaced-block mini-quiz">
+  <strong>Questions à choix multiple</strong>
+  <p class="mini-quiz-note">Cochez une réponse. Un retour immédiat apparaîtra sous la question.</p>
+  
+<article class="mini-quiz-item">
+  <h4 class="mini-quiz-question">Que doit comparer la condition if dans cette fonction ?</h4>
+  <div class="mini-quiz-options">
+    
+<label class="mini-quiz-option" for="task4-q1-opt1">
+  <input id="task4-q1-opt1" name="task4-q1" type="radio" data-correct="false" data-explanation="La comparaison se fait caractère par caractère pendant la boucle. Continue à chercher."/>
+  <span class="mini-quiz-option-text">Le texte complet avec la lettre.</span>
+</label>
+<label class="mini-quiz-option" for="task4-q1-opt2">
+  <input id="task4-q1-opt2" name="task4-q1" type="radio" data-correct="true" data-explanation="À chaque tour de boucle, on compare bien le caractère lu avec la lettre demandée."/>
+  <span class="mini-quiz-option-text">Le caractère courant avec la lettre recherchée.</span>
+</label>
+<label class="mini-quiz-option" for="task4-q1-opt3">
+  <input id="task4-q1-opt3" name="task4-q1" type="radio" data-correct="false" data-explanation="La longueur n’indique pas si une occurrence est présente ou non."/>
+  <span class="mini-quiz-option-text">La longueur du texte avec la longueur de la lettre.</span>
+</label>
+  </div>
+  <div class="mini-quiz-feedback" hidden aria-live="polite"></div>
+</article>
+<article class="mini-quiz-item">
+  <h4 class="mini-quiz-question">Que doit retourner la fonction pour l’appel compter_occurrences("python", "z") ?</h4>
+  <div class="mini-quiz-options">
+    
+<label class="mini-quiz-option" for="task4-q2-opt1">
+  <input id="task4-q2-opt1" name="task4-q2" type="radio" data-correct="true" data-explanation="La lettre z n’apparaît pas dans python, donc le compteur reste à 0."/>
+  <span class="mini-quiz-option-text">0</span>
+</label>
+<label class="mini-quiz-option" for="task4-q2-opt2">
+  <input id="task4-q2-opt2" name="task4-q2" type="radio" data-correct="false" data-explanation="Il n’y a aucune occurrence de z dans ce mot. Continue à chercher."/>
+  <span class="mini-quiz-option-text">1</span>
+</label>
+<label class="mini-quiz-option" for="task4-q2-opt3">
+  <input id="task4-q2-opt3" name="task4-q2" type="radio" data-correct="false" data-explanation="6 correspond à la longueur du mot, pas au nombre d’occurrences de z."/>
+  <span class="mini-quiz-option-text">6</span>
+</label>
+  </div>
+  <div class="mini-quiz-feedback" hidden aria-live="polite"></div>
+</article>
+</section>
+        <div class="proof callout spaced-block" data-proof-id="t4-proof">
+  <div class="proof-head">
+    <div><strong>Capture obligatoire :</strong> montrez le code travaillé dans VS Code ainsi qu’une exécution visible avec les tests demandés.</div>
+  </div>
+  <div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+    <div class="proofEmpty"><button class="btnCapture proofInsertLink" type="button">Insérer</button> ici la capture demandée.<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div></div>
+    <img alt="Capture de l’étudiant" class="proofImg"/>
+    <input accept="image/*" class="proofFile" hidden="" type="file"/>
+    <div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="part" id="partie-5">
+  <div class="part-header"><h2 class="part-title">Partie 5 — Tâche 5 : écrire une fonction qui compte les nombres pairs dans une liste</h2></div>
+  <div class="part-body">
+    <section class="section-block line-section">
+      <h3 class="section-title" id="t5-coeur">Écrire soi-même une fonction simple à partir d’une consigne</h3>
+      <div class="section-body">
+        <p>Dans cette tâche, vous ne complétez pas un code déjà presque fini : vous devez écrire vous-même la fonction. La fonction reçoit une liste de nombres et retourne combien de nombres pairs se trouvent dans cette liste. Vous devez donc choisir correctement l’en-tête, la boucle, la condition et l’instruction de retour.</p>
+        <div class="callout spaced-block syntax-card algo-card">
+  <h4>Aide attendue en algorithmique</h4>
+  <pre>Votre fonction doit suivre cette logique :
+1. Créer un compteur à 0
+2. Parcourir la liste
+3. Vérifier si chaque nombre est divisible par 2
+4. Augmenter le compteur quand le nombre est pair
+5. Retourner le compteur</pre>
+</div>
+        <section class="snippet-embed">
+  <section class="code-window theme-python">
+    <div class="window-header">
+      <div class="window-controls"><span></span><span></span><span></span></div>
+      <div class="window-title">tache5_nombres_pairs.py</div>
+      <button class="copy-btn" data-copy-mode="plain" data-copy-target="py-task-5" type="button">Copier</button>
+    </div>
+    <div class="code-body">
+      <div class="terminal-intro">Fichier Python — espace de rédaction guidé</div>
+      <div class="code-content" id="py-task-5">
+        <div class="line" data-copy="# Écrivez ici votre fonction."><span class="line-no">1</span><span class="line-text"># Écrivez ici votre fonction.</span></div><div class="line" data-copy="# Vous devez créer le compteur, la boucle,"><span class="line-no">2</span><span class="line-text"># Vous devez créer le compteur, la boucle,</span></div><div class="line" data-copy="# la condition sur les nombres pairs et le return."><span class="line-no">3</span><span class="line-text"># la condition sur les nombres pairs et le return.</span></div><div class="line" data-copy=""><span class="line-no">4</span><span class="line-text"></span></div><div class="line" data-copy="print(compter_pairs([2, 5, 8, 11, 14]))"><span class="line-no">5</span><span class="line-text">print(compter_pairs([2, 5, 8, 11, 14]))</span></div><div class="line" data-copy="print(compter_pairs([1, 3, 5, 7]))"><span class="line-no">6</span><span class="line-text">print(compter_pairs([1, 3, 5, 7]))</span></div>
+      </div>
+    </div>
+  </section>
+</section>
+        <div class="callout spaced-block">
+  <strong>Travail demandé</strong>
+  <ul class="list"><li>Écrivez l’en-tête de la fonction.</li><li>Créez un compteur initialisé à 0.</li><li>Parcourez toute la liste avec une boucle.</li><li>Augmentez le compteur uniquement quand le nombre est pair, puis retournez le résultat.</li></ul>
+</div>
+        <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Test suggéré</th><th>Ce qu’il faut vérifier</th></tr>
+    </thead>
+    <tbody><tr><td><code>[2, 5, 8, 11, 14]</code></td><td>Le programme doit retourner 3.</td></tr><tr><td><code>[1, 3, 5, 7]</code></td><td>Le programme doit retourner 0.</td></tr><tr><td><code>[4, 6, 10, 13, 15, 20]</code></td><td>Le programme doit retourner 4.</td></tr></tbody>
+  </table>
+</div>
+        <div class="resultblock">
+  <div aria-label="Affichage sur écran" class="pcframe screen-m">
+    <img alt="Écran PC" src="img/pc.png"/>
+    <div class="pcinner">
+      <pre class="shell resultpre">Exemple de vérification possible
+[2, 5, 8, 11, 14] -&gt; 3
+[1, 3, 5, 7] -&gt; 0
+[4, 6, 10, 13, 15, 20] -&gt; 4</pre>
+    </div>
+  </div>
+</div>
+        <div class="callout spaced-block short-answer-card">
+  <strong>Question réponse courte</strong>
+  <p>À quel moment précis le compteur doit-il augmenter dans votre boucle ?</p>
+  <div class="answer-area">
+    <textarea class="team-input answerbox-large" id="short-answer-5" placeholder="Écrivez ici une réponse courte, claire et précise."></textarea>
+  </div>
+</div>
+        <section class="callout spaced-block mini-quiz">
+  <strong>Questions à choix multiple</strong>
+  <p class="mini-quiz-note">Cochez une réponse. Un retour immédiat apparaîtra sous la question.</p>
+  
+<article class="mini-quiz-item">
+  <h4 class="mini-quiz-question">Quelle condition permet de vérifier qu’un nombre est pair ?</h4>
+  <div class="mini-quiz-options">
+    
+<label class="mini-quiz-option" for="task5-q1-opt1">
+  <input id="task5-q1-opt1" name="task5-q1" type="radio" data-correct="true" data-explanation="Un nombre pair laisse un reste nul lorsqu’il est divisé par 2."/>
+  <span class="mini-quiz-option-text">nombre % 2 == 0</span>
+</label>
+<label class="mini-quiz-option" for="task5-q1-opt2">
+  <input id="task5-q1-opt2" name="task5-q1" type="radio" data-correct="false" data-explanation="Cette expression ne teste pas correctement la parité. Continue à chercher."/>
+  <span class="mini-quiz-option-text">nombre / 2 == 0</span>
+</label>
+<label class="mini-quiz-option" for="task5-q1-opt3">
+  <input id="task5-q1-opt3" name="task5-q1" type="radio" data-correct="false" data-explanation="Cette condition correspond au cas impair, pas au cas pair."/>
+  <span class="mini-quiz-option-text">nombre % 2 == 1</span>
+</label>
+  </div>
+  <div class="mini-quiz-feedback" hidden aria-live="polite"></div>
+</article>
+<article class="mini-quiz-item">
+  <h4 class="mini-quiz-question">Que doit retourner la fonction pour la liste [1, 3, 5, 7] ?</h4>
+  <div class="mini-quiz-options">
+    
+<label class="mini-quiz-option" for="task5-q2-opt1">
+  <input id="task5-q2-opt1" name="task5-q2" type="radio" data-correct="true" data-explanation="Cette liste ne contient aucun nombre pair, donc le compteur doit rester à 0."/>
+  <span class="mini-quiz-option-text">0</span>
+</label>
+<label class="mini-quiz-option" for="task5-q2-opt2">
+  <input id="task5-q2-opt2" name="task5-q2" type="radio" data-correct="false" data-explanation="Aucun élément pair n’apparaît dans la liste. Continue à chercher."/>
+  <span class="mini-quiz-option-text">1</span>
+</label>
+<label class="mini-quiz-option" for="task5-q2-opt3">
+  <input id="task5-q2-opt3" name="task5-q2" type="radio" data-correct="false" data-explanation="4 correspond au nombre total d’éléments, pas au nombre de pairs."/>
+  <span class="mini-quiz-option-text">4</span>
+</label>
+  </div>
+  <div class="mini-quiz-feedback" hidden aria-live="polite"></div>
+</article>
+</section>
+        <div class="proof callout spaced-block" data-proof-id="t5-proof">
+  <div class="proof-head">
+    <div><strong>Capture obligatoire :</strong> montrez le code travaillé dans VS Code ainsi qu’une exécution visible avec les tests demandés.</div>
+  </div>
+  <div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+    <div class="proofEmpty"><button class="btnCapture proofInsertLink" type="button">Insérer</button> ici la capture demandée.<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div></div>
+    <img alt="Capture de l’étudiant" class="proofImg"/>
+    <input accept="image/*" class="proofFile" hidden="" type="file"/>
+    <div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="part" id="partie-6">
+  <div class="part-header"><h2 class="part-title">Partie 6 — Tâche 6 : mini problème complet avec plusieurs fonctions</h2></div>
+  <div class="part-body">
+    <section class="section-block line-section">
+      <h3 class="section-title" id="t6-coeur">Réinvestir plusieurs fonctions dans un même programme</h3>
+      <div class="section-body">
+        <p>Dans cette dernière tâche, vous réutilisez plusieurs fonctions dans un petit programme plus complet. Une fonction sert à vérifier si un mot contient la lettre a, une autre à compter combien de mots contiennent cette lettre, une autre à retourner le mot le plus long, et une dernière à vérifier s’il existe un mot vide.</p>
+        <div class="callout spaced-block syntax-card algo-card">
+  <h4>Algorithme partiellement donné</h4>
+  <pre>Fonction contientA(mot : chaîne) : booléen
+    Pour chaque car dans mot faire
+        Si car = "a" alors
+            Retourner Vrai
+        FinSi
+    FinPour
+    Retourner Faux
+FinFonction
+
+Fonction compterMotsAvecA(listeMots) : entier
+    cpt ← 0
+    Pour chaque mot dans listeMots faire
+        Si __________________________ alors
+            cpt ← cpt + 1
+        FinSi
+    FinPour
+    Retourner cpt
+FinFonction
+
+Fonction motPlusLong(listeMots) : chaîne
+    plusLong ← listeMots[0]
+    Pour chaque mot dans listeMots faire
+        Si longueur(mot) &lt; longueur(plusLong) alors
+            plusLong ← mot
+        FinSi
+    FinPour
+    Retourner plusLong
+FinFonction
+
+Fonction verifierMotVide(listeMots) : chaîne
+    Pour chaque mot dans listeMots faire
+        Si mot = "" alors
+            Retourner "il existe un mot vide"
+        FinSi
+    FinPour
+    Retourner "aucun mot vide"
+FinFonction</pre>
+</div>
+        <section class="snippet-embed">
+  <section class="code-window theme-python">
+    <div class="window-header">
+      <div class="window-controls"><span></span><span></span><span></span></div>
+      <div class="window-title">tache6_mini_probleme.py</div>
+      <button class="copy-btn" data-copy-mode="plain" data-copy-target="py-task-6" type="button">Copier</button>
+    </div>
+    <div class="code-body">
+      <div class="terminal-intro">Fichier Python — code à compléter et à corriger</div>
+      <div class="code-content" id="py-task-6">
+        <div class="line" data-copy="def contient_a(mot):"><span class="line-no">1</span><span class="line-text">def contient_a(mot):</span></div><div class="line" data-copy="    for car in mot:"><span class="line-no">2</span><span class="line-text">    for car in mot:</span></div><div class="line" data-copy="        if car == &quot;a&quot;:"><span class="line-no">3</span><span class="line-text">        if car == "a":</span></div><div class="line" data-copy="            return True"><span class="line-no">4</span><span class="line-text">            return True</span></div><div class="line" data-copy="    return False"><span class="line-no">5</span><span class="line-text">    return False</span></div><div class="line" data-copy=""><span class="line-no">6</span><span class="line-text"></span></div><div class="line" data-copy="def compter_mots_avec_a(liste_mots):"><span class="line-no">7</span><span class="line-text">def compter_mots_avec_a(liste_mots):</span></div><div class="line" data-copy="    cpt = 0"><span class="line-no">8</span><span class="line-text">    cpt = 0</span></div><div class="line" data-copy="    for mot in liste_mots:"><span class="line-no">9</span><span class="line-text">    for mot in liste_mots:</span></div><div class="line" data-copy="        if __________________________:"><span class="line-no">10</span><span class="line-text">        if __________________________:</span></div><div class="line" data-copy="            cpt = cpt + 1"><span class="line-no">11</span><span class="line-text">            cpt = cpt + 1</span></div><div class="line" data-copy="    return cpt"><span class="line-no">12</span><span class="line-text">    return cpt</span></div><div class="line" data-copy=""><span class="line-no">13</span><span class="line-text"></span></div><div class="line" data-copy="def mot_plus_long(liste_mots):"><span class="line-no">14</span><span class="line-text">def mot_plus_long(liste_mots):</span></div><div class="line" data-copy="    plus_long = liste_mots[0]"><span class="line-no">15</span><span class="line-text">    plus_long = liste_mots[0]</span></div><div class="line" data-copy="    for mot in liste_mots:"><span class="line-no">16</span><span class="line-text">    for mot in liste_mots:</span></div><div class="line" data-copy="        if len(mot) &lt; len(plus_long):"><span class="line-no">17</span><span class="line-text">        if len(mot) &lt; len(plus_long):</span></div><div class="line" data-copy="            plus_long = mot"><span class="line-no">18</span><span class="line-text">            plus_long = mot</span></div><div class="line" data-copy="    return plus_long"><span class="line-no">19</span><span class="line-text">    return plus_long</span></div><div class="line" data-copy=""><span class="line-no">20</span><span class="line-text"></span></div><div class="line" data-copy="def verifier_mot_vide(liste_mots):"><span class="line-no">21</span><span class="line-text">def verifier_mot_vide(liste_mots):</span></div><div class="line" data-copy="    for mot in liste_mots:"><span class="line-no">22</span><span class="line-text">    for mot in liste_mots:</span></div><div class="line" data-copy="        if mot == &quot;&quot;:"><span class="line-no">23</span><span class="line-text">        if mot == "":</span></div><div class="line" data-copy="            return &quot;il existe un mot vide&quot;"><span class="line-no">24</span><span class="line-text">            return "il existe un mot vide"</span></div><div class="line" data-copy="    return &quot;aucun mot vide&quot;"><span class="line-no">25</span><span class="line-text">    return "aucun mot vide"</span></div><div class="line" data-copy=""><span class="line-no">26</span><span class="line-text"></span></div><div class="line" data-copy="liste = [&quot;chat&quot;, &quot;banane&quot;, &quot;&quot;, &quot;avion&quot;, &quot;soleil&quot;]"><span class="line-no">27</span><span class="line-text">liste = ["chat", "banane", "", "avion", "soleil"]</span></div><div class="line" data-copy="print(compter_mots_avec_a(liste))"><span class="line-no">28</span><span class="line-text">print(compter_mots_avec_a(liste))</span></div><div class="line" data-copy="print(mot_plus_long(liste))"><span class="line-no">29</span><span class="line-text">print(mot_plus_long(liste))</span></div><div class="line" data-copy="print(verifier_mot_vide(liste))"><span class="line-no">30</span><span class="line-text">print(verifier_mot_vide(liste))</span></div>
+      </div>
+    </div>
+  </section>
+</section>
+        <div class="callout spaced-block">
+  <strong>Travail demandé</strong>
+  <ul class="list"><li>Complétez l’appel correct de la fonction contient_a dans compter_mots_avec_a.</li><li>Corrigez l’erreur logique dans mot_plus_long.</li><li>Exécutez le programme complet puis observez les trois résultats.</li><li>Expliquez le rôle de chaque fonction avant de faire la capture.</li></ul>
+</div>
+        <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Test suggéré</th><th>Ce qu’il faut vérifier</th></tr>
+    </thead>
+    <tbody><tr><td><code>liste = ["chat", "banane", "", "avion", "soleil"]</code></td><td>Le premier affichage doit être 3.</td></tr><tr><td><code>mot_plus_long(liste)</code></td><td>Le résultat attendu est banane.</td></tr><tr><td><code>verifier_mot_vide(liste)</code></td><td>Le résultat attendu est « il existe un mot vide ».</td></tr></tbody>
+  </table>
+</div>
+        <div class="resultblock">
+  <div aria-label="Affichage sur écran" class="pcframe screen-m">
+    <img alt="Écran PC" src="img/pc.png"/>
+    <div class="pcinner">
+      <pre class="shell resultpre">Exemple de vérification possible
+3
+banane
+il existe un mot vide</pre>
+    </div>
+  </div>
+</div>
+        <div class="callout spaced-block short-answer-card">
+  <strong>Question réponse courte</strong>
+  <p>Quel est l’intérêt de découper ce problème en plusieurs fonctions plutôt que de tout écrire dans un seul bloc ?</p>
+  <div class="answer-area">
+    <textarea class="team-input answerbox-large" id="short-answer-6" placeholder="Écrivez ici une réponse courte, claire et précise."></textarea>
+  </div>
+</div>
+        <section class="callout spaced-block mini-quiz">
+  <strong>Questions à choix multiple</strong>
+  <p class="mini-quiz-note">Cochez une réponse. Un retour immédiat apparaîtra sous la question.</p>
+  
+<article class="mini-quiz-item">
+  <h4 class="mini-quiz-question">Quelle fonction sert à vérifier si un mot contient la lettre a ?</h4>
+  <div class="mini-quiz-options">
+    
+<label class="mini-quiz-option" for="task6-q1-opt1">
+  <input id="task6-q1-opt1" name="task6-q1" type="radio" data-correct="true" data-explanation="Cette fonction parcourt un mot et retourne True dès qu’elle rencontre la lettre a."/>
+  <span class="mini-quiz-option-text">contient_a</span>
+</label>
+<label class="mini-quiz-option" for="task6-q1-opt2">
+  <input id="task6-q1-opt2" name="task6-q1" type="radio" data-correct="false" data-explanation="Cette fonction cherche le mot le plus long, elle ne teste pas la présence de la lettre a."/>
+  <span class="mini-quiz-option-text">mot_plus_long</span>
+</label>
+<label class="mini-quiz-option" for="task6-q1-opt3">
+  <input id="task6-q1-opt3" name="task6-q1" type="radio" data-correct="false" data-explanation="Cette fonction teste la présence d’un mot vide dans une liste, pas la lettre a dans un mot."/>
+  <span class="mini-quiz-option-text">verifier_mot_vide</span>
+</label>
+  </div>
+  <div class="mini-quiz-feedback" hidden aria-live="polite"></div>
+</article>
+<article class="mini-quiz-item">
+  <h4 class="mini-quiz-question">Quelle correction faut-il faire dans mot_plus_long pour obtenir le mot le plus long ?</h4>
+  <div class="mini-quiz-options">
+    
+<label class="mini-quiz-option" for="task6-q2-opt1">
+  <input id="task6-q2-opt1" name="task6-q2" type="radio" data-correct="true" data-explanation="Pour garder le mot le plus long, il faut mettre à jour la variable lorsque le mot courant est plus long."/>
+  <span class="mini-quiz-option-text">Remplacer len(mot) &lt; len(plus_long) par len(mot) &gt; len(plus_long).</span>
+</label>
+<label class="mini-quiz-option" for="task6-q2-opt2">
+  <input id="task6-q2-opt2" name="task6-q2" type="radio" data-correct="false" data-explanation="La variable doit contenir un mot, pas un nombre. Continue à chercher."/>
+  <span class="mini-quiz-option-text">Remplacer plus_long = liste_mots[0] par plus_long = 0.</span>
+</label>
+<label class="mini-quiz-option" for="task6-q2-opt3">
+  <input id="task6-q2-opt3" name="task6-q2" type="radio" data-correct="false" data-explanation="Sans boucle, la fonction ne peut pas comparer tous les mots de la liste."/>
+  <span class="mini-quiz-option-text">Supprimer complètement la boucle for.</span>
+</label>
+  </div>
+  <div class="mini-quiz-feedback" hidden aria-live="polite"></div>
+</article>
+</section>
+        <div class="proof callout spaced-block" data-proof-id="t6-proof">
+  <div class="proof-head">
+    <div><strong>Capture obligatoire :</strong> montrez le code travaillé dans VS Code ainsi qu’une exécution visible avec les tests demandés.</div>
+  </div>
+  <div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+    <div class="proofEmpty"><button class="btnCapture proofInsertLink" type="button">Insérer</button> ici la capture demandée.<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div></div>
+    <img alt="Capture de l’étudiant" class="proofImg"/>
+    <input accept="image/*" class="proofFile" hidden="" type="file"/>
+    <div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+  </div>
+</div>
+      </div>
+    </section>
+  </div>
+</section>
+
+
+<section class="part" id="partie-7">
+  <div class="part-header"><h2 class="part-title">Partie 7 — Bilan final</h2></div>
+  <div class="part-body">
+    <section class="section-block line-section">
+      <h3 class="section-title" id="bilan-final">Vérifier le travail réalisé</h3>
+      <div class="section-body">
+        <p>Avant l’exportation finale, relisez chaque tâche et vérifiez que vous avez bien terminé le travail demandé. Le but n’est pas seulement d’obtenir un affichage, mais de comprendre ce que fait chaque fonction, pourquoi elle le fait et dans quel cas elle retourne son résultat.</p>
+        <div class="table-wrap capture-checklist-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Tâche</th>
+                <th>Ce qu’il faut avoir terminé</th>
+                <th class="check-cell">Vérifié</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Tâche 1</td><td>La fonction compte correctement les voyelles et le retour est cohérent.</td><td class="check-cell"><input class="capture-check" data-proof-target="t1-proof" type="checkbox"/></td></tr>
+              <tr><td>Tâche 2</td><td>La condition sur les nombres négatifs est correcte et les messages retournés sont justes.</td><td class="check-cell"><input class="capture-check" data-proof-target="t2-proof" type="checkbox"/></td></tr>
+              <tr><td>Tâche 3</td><td>La fonction distingue bien mot court, mot moyen et mot long.</td><td class="check-cell"><input class="capture-check" data-proof-target="t3-proof" type="checkbox"/></td></tr>
+              <tr><td>Tâche 4</td><td>La fonction compare le caractère courant avec la lettre recherchée et retourne le bon compteur.</td><td class="check-cell"><input class="capture-check" data-proof-target="t4-proof" type="checkbox"/></td></tr>
+              <tr><td>Tâche 5</td><td>La fonction écrite par l’étudiant compte correctement les nombres pairs dans la liste.</td><td class="check-cell"><input class="capture-check" data-proof-target="t5-proof" type="checkbox"/></td></tr>
+              <tr><td>Tâche 6</td><td>Le programme complet fonctionne et l’erreur logique dans mot_plus_long a bien été corrigée.</td><td class="check-cell"><input class="capture-check" data-proof-target="t6-proof" type="checkbox"/></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="final-callout callout spaced-block">
+          <strong>Prolongement possible :</strong> après ces six tâches, vous pouvez créer une nouvelle fonction de votre choix, par exemple une fonction qui compte les majuscules dans un texte, qui vérifie la présence d’un zéro dans une liste, ou qui compte combien de mots commencent par une lettre précise.
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+
+
+<section class="card" id="export">
+  <h2>Exportation en PDF</h2>
+  <p>Quand toutes les tâches sont terminées, que les réponses courtes sont rédigées et que les captures apparaissent bien dans la page, vous pouvez exporter ce labo en PDF.</p>
+  <div aria-label="Export" class="exportbar exportbar-spaced render-export">
+    <button class="actionbtn" id="exportPdf" type="button">Exporter en PDF</button>
+  </div>
+  <div class="callout spaced-block export-callout">
+    <strong>Important :</strong> si une capture, une réponse ou une information n’apparaît pas dans la page avant l’export, elle ne sera pas dans le PDF.
+  </div>
+</section>
+
+
+<footer class="course-footer">
+<div class="course-footer-left">Auteur : © <a class="footer-author-link" href="droits.html">Anis Ghaieb</a> — Tous droits réservés</div>
+<div class="course-footer-right">2026</div>
+</footer>
+</main>
+</body>
+</html>

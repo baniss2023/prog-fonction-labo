@@ -1,0 +1,14 @@
+pack_labo_fonctions_6_taches_v3/
+├── assets
+│   ├── print.css
+│   ├── script.js
+│   ├── style.css
+│   ├── unified_script.js
+│   └── unified_style.css
+├── img
+│   ├── anis.png
+│   ├── chap.png
+│   ├── college.png
+│   └── pc.png
+├── droits.html
+└── labo-fonctions-algorithme-python.html
